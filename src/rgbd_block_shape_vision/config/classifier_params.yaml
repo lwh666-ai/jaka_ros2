@@ -1,0 +1,82 @@
+shape_classifier:
+  min_area: 500.0
+  max_area: 1000000.0
+  max_objects: 8
+  min_valid_depth_ratio: 0.45
+
+  circle:
+    min_circularity: 0.75
+    max_aspect_ratio: 1.25
+    min_ellipse_circularity_for_standing: 0.78
+    max_ellipse_aspect_ratio_for_standing: 1.65
+    max_rectangularity_for_cylinder: 0.88
+    min_fine_vertices_for_cylinder: 6
+
+  rectangle:
+    min_rectangularity: 0.65
+    min_aspect_ratio_for_elongated: 1.55
+    strong_rectangularity: 0.82
+    model_score_max: 0.60
+    cylinder_tie_arc_score_max: 0.82
+
+  cylinder_lying:
+    min_arc_score: 0.55
+    min_circularity: 0.30
+    min_fine_vertices: 4
+    max_rectangularity: 0.96
+    model_score_max: 0.55
+    model_margin: 0.08
+    tie_break_arc_score_min: 0.64
+    tie_break_max_rectangularity: 0.92
+    tie_break_min_circularity: 0.55
+
+  triangle:
+    approx_epsilon_ratio: 0.04
+    expected_vertices: 3
+    max_circularity: 0.72
+    max_rectangularity: 0.78
+
+  depth:
+    depth_min: 0.10
+    depth_max: 2.00
+    center_window_size: 25
+    max_center_depth_std: 0.015
+    max_depth_range: 0.10
+    plane_residual_cuboid_max: 0.012
+    cylinder_arc_score_min: 0.60
+    roi_sample_step: 3
+    min_plane_points: 80
+    profile_bins: 25
+    min_profile_valid_bins: 9
+
+  decision:
+    min_confidence: 0.60
+    allow_unknown: true
+
+  object_models:
+    red:
+      cuboid:
+        length: 0.070
+        width: 0.035
+        height: 0.070
+      cylinder:
+        diameter: 0.034
+        height: 0.141
+        short_height: 0.035
+    green:
+      cuboid:
+        length: 0.034
+        width: 0.034
+        height: 0.034
+      cuboid_variants:
+        - name: small_rectangular_block
+          length: 0.069
+          width: 0.034
+          height: 0.034
+      cylinder:
+        diameter: 0.034
+        height: 0.069
+        short_height: 0.034
+    triangular_prism:
+      leg_length: 0.068
+      thickness: 0.0335

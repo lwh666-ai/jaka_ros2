@@ -1,0 +1,33 @@
+rgbd_block_grasp_pose_node:
+  ros__parameters:
+    detections_topic: /rgbd_block_shape_vision/detections
+    pre_grasp_pose_topic: /rgbd_block_shape_vision/pre_grasp_pose
+    grasp_pose_topic: /rgbd_block_shape_vision/grasp_pose
+    lift_pose_topic: /rgbd_block_shape_vision/lift_pose
+    tcp_pre_grasp_pose_topic: /rgbd_block_shape_vision/tcp_pre_grasp_pose
+    tcp_grasp_pose_topic: /rgbd_block_shape_vision/tcp_grasp_pose
+    tcp_lift_pose_topic: /rgbd_block_shape_vision/tcp_lift_pose
+    markers_topic: /rgbd_block_shape_vision/grasp_markers
+
+    world_frame: world
+    position_source: target_position
+    selected_target_policy: largest_area
+    min_confidence: 0.60
+    allowed_shapes: cylinder_standing,cylinder_lying,cuboid_flat,cuboid_yaw_rotated,cuboid_tilted,triangular_visible
+
+    grasp_z_offset: 0.0
+    pre_grasp_distance: 0.08
+    lift_distance: 0.05
+    tool_tip_offset: 0.046
+
+    default_yaw: 0.0
+    image_angle_to_world_yaw_sign: 1.0
+    image_angle_to_world_yaw_offset: 0.0
+    cuboid_grasp_short_side: true
+    triangular_grasp_enabled: true
+    pre_grasp_orientation_mode: grasp
+    use_current_tool_orientation: true
+    tool_frame: Link_6
+    tf_timeout: 0.10
+    standing_cylinder_yaw_samples: 8.0
+    publish_rate: 10.0

@@ -1,0 +1,59 @@
+rgbd_block_pick_place_strategy_node:
+  ros__parameters:
+    detections_topic: /rgbd_block_shape_vision/detections
+    target_pose_topic: /rgbd_block_shape_vision/strategy_target_pose
+    status_topic: /rgbd_block_shape_vision/strategy_state
+    markers_topic: /rgbd_block_shape_vision/strategy_markers
+
+    save_place_pose_service: /rgbd_block_shape_vision/save_place_pose
+    start_sequence_service: /rgbd_block_shape_vision/start_pick_place_sequence
+    stop_sequence_service: /rgbd_block_shape_vision/stop_pick_place_sequence
+    plan_service_name: /moveit_target_planner/plan_latest_target
+    execute_service_name: /moveit_target_planner/execute_last_plan
+
+    world_frame: world
+    tool_frame: Link_6
+    position_source: target_position
+    place_pose_config_path: ''
+
+    min_confidence: 0.60
+    allowed_shapes: cylinder_standing,cylinder_lying,cuboid_flat,cuboid_yaw_rotated,cuboid_tilted,triangular_visible
+    sort_policy: id
+    max_targets: 0
+
+    grasp_z_offset: 0.0
+    pre_grasp_distance: 0.08
+    lift_distance: 0.05
+    tool_tip_offset: 0.046
+
+    default_yaw: 0.0
+    image_angle_to_world_yaw_sign: 1.0
+    image_angle_to_world_yaw_offset: 0.0
+    cuboid_grasp_short_side: true
+    triangular_grasp_enabled: true
+    pre_grasp_orientation_mode: grasp
+    use_current_tool_orientation: true
+    standing_cylinder_yaw_samples: 8
+
+    include_pre_grasp: true
+    include_grasp_step: false
+    include_lift_after_grasp: false
+    stop_after_step: none
+    execute_plans: true
+    failure_policy: skip_object
+    place_failure_policy: abort
+    place_orientation_mode: current_tool
+    dwell_at_pre_grasp_sec: 1.0
+    dwell_at_grasp_sec: 1.0
+    dwell_at_place_sec: 1.0
+    target_publish_settle_sec: 1.00
+    require_target_subscriber: true
+    min_target_subscribers: 1
+
+    service_wait_timeout: 10.0
+    plan_service_timeout: 30.0
+    execute_service_timeout: 120.0
+    tf_timeout: 0.10
+    control_rate: 10.0
+    status_publish_interval: 0.5
+    publish_markers: true

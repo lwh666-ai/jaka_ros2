@@ -1,0 +1,14 @@
+rgbd_block_shape_detector_node:
+  ros__parameters:
+    color_image_topic: /camera/camera/color/image_raw
+    aligned_depth_topic: /camera/camera/aligned_depth_to_color/image_raw
+    camera_info_topic: /camera/camera/color/camera_info
+    camera_frame: camera_color_optical_frame
+    target_frame: ''
+    tf_timeout: 0.10
+    detections_topic: /rgbd_block_shape_vision/detections
+    markers_topic: /rgbd_block_shape_vision/markers
+    target_colors: red,green
+    debug_view: true
+    debug_log_interval: 2.0
+    publish_markers: true

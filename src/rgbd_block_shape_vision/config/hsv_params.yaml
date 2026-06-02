@@ -1,0 +1,58 @@
+hsv_segmenter:
+  target_colors:
+  - red
+  - green
+  blur_kernel_size: 5
+  morph_kernel_size: 5
+  morph_open_iterations: 1
+  morph_close_iterations: 2
+  morph_dilate_iterations: 1
+colors:
+  red:
+    ranges:
+    - lower:
+      - 0
+      - 87
+      - 80
+      upper:
+      - 12
+      - 255
+      - 255
+    - lower:
+      - 165
+      - 87
+      - 80
+      upper:
+      - 180
+      - 255
+      - 255
+  green:
+    ranges:
+    - lower:
+      - 24
+      - 90
+      - 80
+      upper:
+      - 37
+      - 255
+      - 255
+  blue:
+    ranges:
+    - lower:
+      - 95
+      - 60
+      - 30
+      upper:
+      - 130
+      - 255
+      - 255
+  yellow:
+    ranges:
+    - lower:
+      - 18
+      - 70
+      - 50
+      upper:
+      - 35
+      - 255
+      - 255
