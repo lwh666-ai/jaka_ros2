@@ -1,2 +1,13 @@
 place_pose:
-  saved: false
+  saved: true
+  frame_id: world
+  tool_frame: Link_6
+  position:
+    x: -0.1733162276032112
+    y: 0.381903876945463
+    z: 0.33948390640732484
+  orientation:
+    x: 0.4962316562535325
+    y: 0.8677626648924511
+    z: 0.009284610584559547
+    w: -0.0256104813879136
